@@ -81,15 +81,10 @@ def reachables(graph, s):
     a_visiter.add(s)
     atteint=set()
     atteint.add(s)
-    #pour le cas où on code hors json, il faut implementer la liste de sommets
 
-    # sommets=set(graph.keys())
-    # for k in graph.keys():
-    #     for i in graph[k].keys():
-    #         sommets.add(i)
     while len(a_visiter)>0:
         encours=a_visiter.pop()
-        if encours in graph.keys():
+        if encours in graph.keys(): #pour le cas où le sommet n'a pas d'arêtes sortantes, dans le code hors json. 
             for voisins in graph[encours].keys():
                 if voisins not in atteint:
                     a_visiter.add(voisins)
@@ -115,3 +110,21 @@ for (vertex, expected_reachables) in G_expected_reachables:
 
 #Tous les tests sont OK
 
+def shortest_distance(graph,start,end):
+    visité={start:0}
+    à_visiter=set()
+    à_visiter.add(start)
+    if start==end:
+        return 0
+    while len(à_visiter)>0 or end!=start:
+        encours=à_visiter.pop()
+        à_tester=reachables(graph,encours)
+        for voisin in à_tester:
+            if voisin in graph.keys():
+                somme=visité[encours]+graph[encours][voisin]
+                visité[voisin]=somme
+        choix=min(visité,key=visité.get)
+        if choix==end:
+            return visité[choix] 
+            
+print(shortest_distance(G, 'a', 'f') == 23)
