@@ -112,19 +112,24 @@ for (vertex, expected_reachables) in G_expected_reachables:
 
 def shortest_distance(graph,start,end):
     visité={start:0}
-    à_visiter=set()
-    à_visiter.add(start)
+    à_visiter={0:start} #cela permet d'ordonner les sommets à visiter par distance croissante
     if start==end:
         return 0
-    while len(à_visiter)>0 or end!=start:
-        encours=à_visiter.pop()
-        à_tester=reachables(graph,encours)
-        for voisin in à_tester:
-            if voisin in graph.keys():
-                somme=visité[encours]+graph[encours][voisin]
-                visité[voisin]=somme
-        choix=min(visité,key=visité.get)
-        if choix==end:
-            return visité[choix] 
+    if end not in reachables(graph,start): #permet de vérifier si il existe un chemin. 
+        return None
+    while len(à_visiter)>0 and end!=start:
+        dist_min = min(à_visiter)
+        encours=à_visiter.pop(dist_min)
+        for voisin, weight in graph.get(encours, {}).items():
+            if voisin not in visité:
+                somme=visité[encours]+weight
+                if somme<visité.get(voisin, float('inf')):
+                    visité[voisin]=somme
+                    à_visiter[visité[voisin]]=voisin
+        if encours==end:
+                    return visité[encours]
+
             
-print(shortest_distance(G, 'a', 'f') == 23)
+print(shortest_distance(G, 'a', 'f'))
+print(shortest_distance(G, 'c', 'b')) 
+print(shortest_distance(G, 'a', 'e'))#donne bien True
