@@ -77,13 +77,41 @@ def number_vertices(graph):
 reach = parse_graph("data/reach.csv")
 
 def reachables(graph, s):
-    visited=set()
-    visited.add(s)
-    R=set()
-    for k in graph[s].keys():
-        visited.add(k)
-        R.add(k)
-    return R
+    a_visiter=set()
+    a_visiter.add(s)
+    atteint=set()
+    atteint.add(s)
+    #pour le cas où on code hors json, il faut implementer la liste de sommets
+
+    # sommets=set(graph.keys())
+    # for k in graph.keys():
+    #     for i in graph[k].keys():
+    #         sommets.add(i)
+    while len(a_visiter)>0:
+        encours=a_visiter.pop()
+        if encours in graph.keys():
+            for voisins in graph[encours].keys():
+                if voisins not in atteint:
+                    a_visiter.add(voisins)
+                    atteint.add(voisins)    
+    return atteint
 
 for s in reach:
     print(f"depuis {s} → {reachables(reach, s)}")
+
+G_expected_reachables = [
+    ('a', {'a', 'b', 'c', 'd', 'e', 'f'}),
+    ('b', {'b', 'd', 'e', 'f'}),
+    ('c', {'c', 'd', 'e', 'f'}),
+    ('d', {'d', 'e', 'f'}),
+    ('e', {'e', 'f'}),
+    ('f', {'f'})]
+for (vertex, expected_reachables) in G_expected_reachables:
+    computed = reachables(G, vertex)
+    if computed != expected_reachables:
+        print(f"ERROR since {vertex}: found {computed} != {expected_reachables}")
+    else:
+        print(f"OK since {vertex} → {computed}")
+
+#Tous les tests sont OK
+
