@@ -59,15 +59,31 @@ def number_vertices(graph):
 # and number_vertices(g2ref) == 6
 # and number_vertices(g3ref) == 7)) # True
 
+# reach = parse_graph("data/reach.csv")
+
+# from IPython.display import display
+# from data.graphs import to_graphviz
+# with open("data/reach.json") as f:
+#     reach = json.load(f)
+# display(to_graphviz(reach, "neato")
+# # except Exception as exc:
+# #     print("graphical output not available, but no worries....")
+# #     # print(f"{type(exc)}: {exc}")
+
+
+#Atteignabilité : pour éviter de boucler à l'infini on marque les sommets sur lesquels on est déjà passé. 
+# On s'arrête quand tous les graphes sont marqués. 
+
 reach = parse_graph("data/reach.csv")
 
-from IPython.display import display
-from data.graphs import to_graphviz
-with open("data/reach.json") as f:
-    reach = json.load(f)
-display(to_graphviz(reach, "neato"))
+def reachables(graph, s):
+    visited=set()
+    visited.add(s)
+    R=set()
+    for k in graph[s].keys():
+        visited.add(k)
+        R.add(k)
+    return R
 
-
-# except Exception as exc:
-#     print("graphical output not available, but no worries....")
-#     # print(f"{type(exc)}: {exc}")
+for s in reach:
+    print(f"depuis {s} → {reachables(reach, s)}")
